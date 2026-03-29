@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GiapShoes | Hệ Thống Sneaker Chính Hãng</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700&family=Itim&family=Istok+Web:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #E21616;
+            --dark-color: #2F2F2F;
+            --text-grey: #9F8F8F;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Istok Web', sans-serif;
+        }
+
+        body {
+            background-color: #f9f9f9;
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            background: rgba(0,0,0,0.8);
+            color: white;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            font-family: 'Itim', cursive;
+            font-size: 2rem;
+            color: white;
+            text-decoration: none;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 400;
+            font-size: 1.1rem;
+            transition: var(--transition);
+        }
+
+        nav ul li a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 80vh;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1552346154-21d32810aba3?q=80&w=2070&auto=format&fit=crop') no-repeat center center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding-top: 80px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .btn-buy {
+            background: white;
+            color: black;
+            padding: 12px 35px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+
+        .btn-buy:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        /* Features Section */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            padding: 50px 10%;
+            background: #D9D9D9;
+        }
+
+        .feature-item {
+            text-align: center;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            transition: var(--transition);
+        }
+
+        .feature-item:hover { transform: translateY(-5px); }
+        .feature-item h3 { font-weight: 700; margin-bottom: 5px; }
+        .feature-item p { font-size: 0.9rem; color: #555; }
+
+        /* Products Section */
+        .products {
+            padding: 80px 10%;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            width: 60%;
+            height: 4px;
+            background: #F8FF79;
+            position: absolute;
+            bottom: -10px;
+            left: 20%;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .product-card:hover {
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        .badge-hot {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--primary-color);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.8rem;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .product-name {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .price-new {
+            color: var(--primary-color);
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        .price-old {
+            color: var(--text-grey);
+            text-decoration: line-through;
+            margin-left: 10px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-color);
+            color: white;
+            padding: 60px 10% 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+        }
+
+        .footer-col h4 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--primary-color);
+            display: inline-block;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-col ul li a {
+            color: #ccc;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-col ul li a:hover { color: white; padding-left: 5px; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header { flex-direction: column; gap: 10px; }
+            nav ul { gap: 15px; font-size: 0.9rem; }
+            .hero h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#" class="logo">GiapShoes</a>
+        <nav>
+            <ul>
+                <li><a href="#">HOME</a></li>
+                <li><a href="#">PRODUCT</a></li>
+                <li><a href="#">ABOUT</a></li>
+                <li><a href="#">CONTACT</a></li>
+                <li><a href="#">NEWS</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>NIKE DUNK LOW "COBALT BREEZE"</h1>
+        <p style="margin-bottom: 2rem; font-size: 1.2rem;">ĐÁNH THỨC BẢN LĨNH STREETWEAR</p>
+        <a href="#" class="btn-buy">BUY NOW</a>
+    </section>
+
+    <section class="features">
+        <div class="feature-item">
+            <h3>CAM KẾT CHÍNH HÃNG</h3>
+            <p>100% Authentic - Từ Châu Âu sang Châu Mỹ</p>
+        </div>
+        <div class="feature-item">
+            <h3>GIAO HÀNG HỎA TỐC</h3>
+            <p>Nhận hàng trong 1h tại nội thành HCM</p>
+        </div>
+        <div class="feature-item">
+            <h3>HỖ TRỢ 24/24</h3>
+            <p>Hotline: 037.835.7976 - Gọi ngay</p>
+        </div>
+    </section>
+
+    <section class="products">
+        <h2 class="section-title">Sản phẩm nổi bật</h2>
+        <div class="product-grid">
+            <div class="product-card">
+                <span class="badge-hot">HOT</span>
+                <img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?q=80&w=2012&auto=format&fit=crop" alt="Jordan 1" class="product-image">
+                <div class="product-name">Air Jordan 1 High OG</div>
+                <div>
+                    <span class="price-new">5.000.000đ</span>
+                    <span class="price-old">5.500.000đ</span>
+                </div>
+            </div>
+            <div class="product-card">
+                <span class="badge-hot">HOT</span>
+                <img src="https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?q=80&w=1925&auto=format&fit=crop" alt="AF1" class="product-image">
+                <div class="product-name">Nike Air Force 1 Low</div>
+                <div>
+                    <span class="price-new">3.000.000đ</span>
+                    <span class="price-old">3.500.000đ</span>
+                </div>
+            </div>
+            <div class="product-card">
+                <span class="badge-hot">HOT</span>
+                <img src="https://images.unsplash.com/photo-1584735175315-9d5df23860e6?q=80&w=1887&auto=format&fit=crop" alt="Air Max" class="product-image">
+                <div class="product-name">Nike Air Max 90</div>
+                <div>
+                    <span class="price-new">3.000.000đ</span>
+                    <span class="price-old">3.500.000đ</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-col">
+            <a href="#" class="logo">GiapShoes</a>
+            <p style="margin-top:15px; color:#ccc">Hệ thống cung cấp giày Sneaker chính hãng hàng đầu Việt Nam.</p>
+        </div>
+        <div class="footer-col">
+            <h4>Danh sách sản phẩm</h4>
+            <ul>
+                <li><a href="#">Giày Sneaker</a></li>
+                <li><a href="#">Giày Thể Thao</a></li>
+                <li><a href="#">Giày Bóng Rổ</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Các chính sách</h4>
+            <ul>
+                <li><a href="#">Chính sách đổi trả</a></li>
+                <li><a href="#">Chính sách bảo hành</a></li>
+                <li><a href="#">Chính sách Authentic</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Liên hệ</h4>
+            <p>Hotline: 037.835.7976</p>
+            <p>Email: contact@giapshoes.vn</p>
+        </div>
+    </footer>
+
+</body>
+</html>
